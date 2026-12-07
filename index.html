@@ -30,7 +30,6 @@
       overflow-x: hidden;
     }
 
-    /* NAV */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
@@ -60,7 +59,6 @@
     }
     .nav-cta:hover { background: var(--gold); color: #080706 !important; }
 
-    /* HERO */
     .hero {
       min-height: 92vh;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -131,7 +129,6 @@
     }
     .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
 
-    /* SECTIONS */
     section { padding: 5.5rem 6%; max-width: 1280px; margin: 0 auto; }
     .section-header { text-align: center; margin-bottom: 3.5rem; }
     .section-tag {
@@ -143,7 +140,6 @@
       letter-spacing: 0.1em; color: var(--text);
     }
 
-    /* PORTFOLIO / SHOWCASE */
     .gallery-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 2rem;
@@ -177,7 +173,6 @@
       font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;
     }
 
-    /* CAPABILITIES GRID */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -196,7 +191,6 @@
     .card ul li { padding: 0.3rem 0; border-top: 1px solid rgba(255,255,255,0.05); }
     .card ul li::before { content: "✦ "; color: var(--gold); font-size: 0.75rem; }
 
-    /* WORKSPACE: 3D VIEWER + COST ESTIMATOR */
     .studio-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: stretch; }
     @media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
     .panel {
@@ -229,7 +223,6 @@
       font-size: 0.78rem; cursor: pointer; margin-left: auto;
     }
 
-    /* CALCULATOR */
     .form-group { margin-bottom: 1.2rem; }
     .form-group label {
       display: flex; justify-content: space-between; font-size: 0.82rem;
@@ -252,7 +245,6 @@
     }
     .quote-meta { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* CONTACT & FOOTER */
     .contact-box {
       background: linear-gradient(145deg, var(--surface) 0%, #0d0c0a 100%);
       border: 1px solid var(--border-strong); border-radius: 8px;
@@ -268,7 +260,6 @@
 </head>
 <body>
 
-  <!-- NAVIGATION -->
   <nav>
     <a href="#" class="nav-brand">
       <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
@@ -285,7 +276,6 @@
     </div>
   </nav>
 
-  <!-- HERO -->
   <header class="hero">
     <div class="monogram">
       <svg viewBox="0 0 100 100" fill="none">
@@ -310,7 +300,6 @@
     </div>
   </header>
 
-  <!-- GALLERY / PORTFOLIO -->
   <section id="koleksiyon">
     <div class="section-header">
       <span class="section-tag">Atölye Seçkisi</span>
@@ -319,7 +308,7 @@
     <div class="gallery-grid">
       <div class="gallery-card">
         <div class="gallery-img-wrap">
-          <img src="IMG_0250.JPG" alt="Antik Büst, Roma Sütunu, Işıklı Kolezyum ve Masa Üstü Figürler" />
+          <img src="https://raw.githubusercontent.com/burakgungor9548/Karia3dworks/main/IMG_0257.JPG" alt="Antik Büst, Roma Sütunu, Işıklı Kolezyum ve Masa Üstü Figürler" />
         </div>
         <div class="gallery-info">
           <h3>Heykel & Masa Üstü Objeler</h3>
@@ -329,7 +318,7 @@
 
       <div class="gallery-card">
         <div class="gallery-img-wrap">
-          <img src="IMG_0251.JPG" alt="Dalgalı Abajurlar, Eyfel Kulesi ve Dekoratif Objeler" />
+          <img src="https://raw.githubusercontent.com/burakgungor9548/Karia3dworks/main/IMG_0258.JPG" alt="Dalgalı Abajurlar, Eyfel Kulesi ve Dekoratif Objeler" />
         </div>
         <div class="gallery-info">
           <h3>Dekoratif Aydınlatma & Mimari</h3>
@@ -339,7 +328,7 @@
 
       <div class="gallery-card">
         <div class="gallery-img-wrap">
-          <img src="IMG_0252.JPG" alt="Duvar Süsleri, Kask Tutucu, Askılık ve İsme Özel Dekor" />
+          <img src="https://raw.githubusercontent.com/burakgungor9548/Karia3dworks/main/IMG_0252.JPG" alt="Duvar Süsleri, Kask Tutucu, Askılık ve İsme Özel Dekor" />
         </div>
         <div class="gallery-info">
           <h3>Duvar Sanatı & Kişiye Özel</h3>
@@ -349,7 +338,6 @@
     </div>
   </section>
 
-  <!-- SERVICES / PILLARS -->
   <section id="hizmetler">
     <div class="section-header">
       <span class="section-tag">Neler Yapıyoruz?</span>
@@ -389,14 +377,12 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE STUDIO: 3D VIEWER + QUOTE CALCULATOR -->
   <section id="studyo">
     <div class="section-header">
       <span class="section-tag">İnteraktif Atölye</span>
       <h2 class="section-title">3D Model Önizleme & Baskı Maliyeti</h2>
     </div>
     <div class="studio-grid">
-      <!-- 3D VIEWER -->
       <div class="panel">
         <div class="panel-header">
           <h3>3D İnteraktif Model Sahnesi</h3>
@@ -414,7 +400,6 @@
         </div>
       </div>
 
-      <!-- COST CALCULATOR -->
       <div class="panel">
         <div class="panel-header">
           <h3>Hızlı Baskı Maliyeti Hesapla</h3>
@@ -453,7 +438,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section id="iletisim">
     <div class="contact-box">
       <div>
@@ -493,11 +477,9 @@
     <p style="margin-top:0.4rem;">Inspired by Ancient Caria • Built in Bodrum</p>
   </footer>
 
-  <!-- THREE.JS + STL LOADER -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
   <script>
-    // --- 3D VIEWER SETUP ---
     const canvas = document.getElementById('viewer-canvas');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
@@ -588,7 +570,6 @@
     }
     animate();
 
-    // --- QUOTE CALCULATOR ---
     function calculateQuote() {
       const matRate = parseFloat(document.getElementById('mat-select').value);
       const weight = parseInt(document.getElementById('weight-range').value, 10);
