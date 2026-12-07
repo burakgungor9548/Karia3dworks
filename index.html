@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARIA 3DWORKS | Hayal Et. Tasarla. Üret. — Bodrum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080706;
+            --surface: #11100e;
+            --surface-elevated: #181613;
+            --border: rgba(212, 168, 83, 0.22);
+            --border-strong: rgba(212, 168, 83, 0.55);
+            --gold: #d4a853;
+            --gold-light: #f0cf85;
+            --gold-glow: rgba(212, 168, 83, 0.16);
+            --text: #f5f2eb;
+            --text-muted: #9e9689;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Üst Menü */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(8, 7, 6, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 6%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text);
+        }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-title {
+            font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700;
+            letter-spacing: 3px; color: var(--text);
+        }
+        .brand-sub {
+            font-size: 0.65rem; letter-spacing: 4px; color: var(--gold);
+            font-weight: 600; margin-top: 3px;
+        }
+        nav { display: flex; align-items: center; gap: 26px; }
+        nav a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+            font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.25s;
+        }
+        nav a:hover { color: var(--gold-light); }
+        .nav-cta {
+            padding: 8px 18px; border: 1px solid var(--gold); border-radius: 4px;
+            color: var(--gold) !important; font-weight: 600 !important;
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--bg) !important; }
+
+        /* Giriş (Hero) Alanı */
+        .hero {
+            padding: 85px 6% 75px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 25%, var(--gold-glow), transparent 62%),
+                linear-gradient(180deg, rgba(212,168,83,0.03) 0%, rgba(8,7,6,1) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-emblem { margin: 0 auto 22px; width: 88px; height: 88px; }
+        .hero-brand {
+            font-family: 'Cinzel', serif; font-size: clamp(2.1rem, 5vw, 3.4rem);
+            letter-spacing: 7px; font-weight: 700; color: var(--text);
+        }
+        .hero-subbrand {
+            display: inline-flex; align-items: center; gap: 14px;
+            color: var(--gold); letter-spacing: 6px; font-size: 0.95rem;
+            font-weight: 600; margin: 6px 0 26px;
+        }
+        .hero-subbrand::before, .hero-subbrand::after {
+            content: ""; width: 32px; height: 1px; background: var(--gold);
+        }
+        .slogan {
+            font-size: clamp(1.1rem, 2.4vw, 1.45rem); letter-spacing: 5px;
+            color: var(--gold-light); font-weight: 500; margin-bottom: 18px;
+        }
+        .hero-desc {
+            max-width: 640px; margin: 0 auto 34px; color: var(--text-muted); font-size: 0.98rem;
+        }
+
+        /* 3 Temel Sütun (Tasarım - 3D Baskı - Özel Üretim) */
+        .pillars {
+            display: flex; justify-content: center; gap: 36px; flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+        .pillar {
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            padding: 0 18px; border-right: 1px solid var(--border);
+        }
+        .pillar:last-child { border-right: none; }
+        .pillar span { font-size: 0.78rem; letter-spacing: 2.5px; color: var(--gold); font-weight: 600; }
+
+        .origin-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.75rem; letter-spacing: 2.5px; color: var(--text-muted);
+            padding: 8px 18px; border: 1px solid var(--border); border-radius: 99px;
+            margin-bottom: 34px;
+        }
+
+        .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 30px; border-radius: 4px; font-size: 0.85rem;
+            letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; cursor: pointer;
+        }
+        .btn-gold { background: var(--gold); color: #080706; border: 1px solid var(--gold); }
+        .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        /* Genel Bölüm Yapısı */
+        section { padding: 80px 6%; max-width: 1200px; margin: auto; }
+        .sec-head { text-align: center; margin-bottom: 48px; }
+        .sec-kicker {
+            color: var(--gold); font-size: 0.75rem; letter-spacing: 3.5px;
+            text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 8px;
+        }
+        .sec-head h2 {
+            font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
+            letter-spacing: 2px; margin-bottom: 10px;
+        }
+        .sec-head p { color: var(--text-muted); max-width: 600px; margin: auto; font-size: 0.95rem; }
+
+        /* Üretim & Hizmet Kartları */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 30px; transition: all 0.3s; position: relative;
+        }
+        .card:hover { border-color: var(--gold); transform: translateY(-4px); background: var(--surface-elevated); }
+        .card-num {
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 0.85rem;
+            letter-spacing: 2px; margin-bottom: 14px; display: block;
+        }
+        .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text); }
+        .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-size: 0.72rem; padding: 4px 10px; border: 1px solid var(--border);
+            color: var(--gold-light); border-radius: 3px; letter-spacing: 0.5px;
+        }
+
+        /* İnteraktif 3D Görüntüleyici & Maliyet Hesaplayıcı */
+        .studio-split {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px; align-items: stretch;
+        }
+        .panel {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .panel h3 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-light); margin-bottom: 8px; }
+        .panel-sub { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+        /* 3D Canvas Alanı */
+        #canvas-wrap {
+            width: 100%; height: 270px; background: radial-gradient(circle, #1c1914 0%, #090807 100%);
+            border: 1px solid var(--border); border-radius: 6px; position: relative; cursor: grab;
+        }
+        #canvas-wrap:active { cursor: grabbing; }
+        .canvas-hint {
+            position: absolute; bottom: 10px; left: 12px; font-size: 0.72rem;
+            color: var(--text-muted); background: rgba(0,0,0,0.65); padding: 4px 10px; border-radius: 4px;
+        }
+
+        /* Hesaplayıcı Formu */
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: flex; justify-content: space-between; font-size: 0.82rem;
+            color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.5px;
+        }
+        .form-group label strong { color: var(--gold-light); }
+        select, input[type="range"] { width: 100%; accent-color: var(--gold); }
+        select {
+            background: var(--bg); color: var(--text); border: 1px solid var(--border);
+            padding: 10px 12px; border-radius: 4px; font-family: inherit; font-size: 0.9rem;
+        }
+        .estimate-box {
+            background: var(--bg); border: 1px solid var(--border-strong);
+            border-radius: 6px; padding: 18px; margin-top: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .est-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .est-value { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold-light); font-weight: 700; }
+
+        /* İletişim / Teklif Kutusu */
+        .contact-banner {
+            background: linear-gradient(135deg, #14120f, #0c0b09);
+            border: 1px solid var(--border-strong); border-radius: 10px;
+            padding: 50px 30px; text-align: center;
+        }
+        .contact-banner h2 { font-family: 'Cinzel', serif; font-size: 1.9rem; margin-bottom: 12px; }
+        .contact-banner p { color: var(--text-muted); max-width: 580px; margin: 0 auto 28px; }
+
+        footer {
+            border-top: 1px solid var(--border); padding: 36px 6%;
+            text-align: center; color: var(--text-muted); font-size: 0.82rem;
+        }
+        footer strong { color: var(--gold); }
+
+        @media (max-width: 768px) {
+            nav a:not(.nav-cta) { display: none; }
+            .pillar { border-right: none; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">
+            <svg width="42" height="42" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="#d4a853" stroke-width="2.5"/>
+                <circle cx="50" cy="50" r="40" stroke="#d4a853" stroke-width="1" stroke-opacity="0.5"/>
+                <path d="M35 28V72M41 28V72M41 50L64 28M46 46L68 72M52 51L63 72" stroke="#d4a853" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-text">
+                <span class="brand-title">KARIA</span>
+                <span class="brand-sub">3DWORKS</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#hizmetler">Üretim</a>
+            <a href="#studyo">3D Önizleme & Hesapla</a>
+            <a href="#iletisim" class="nav-cta">Teklif Al</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-emblem">
+            <svg viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="47" stroke="#d4a853" stroke-width="2.2"/>
+                <circle cx="50" cy="50" r="41" stroke="#d4a853" stroke-width="1" stroke-opacity="0.55"/>
+                <path d="M35 28V72M41 28V72M41 50L64 28M46 46L68 72M52 51L63 72" stroke="#d4a853" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="hero-brand">KARIA</div>
+        <div class="hero-subbrand">3DWORKS</div>
+        <div class="slogan">HAYAL ET. TASARLA. ÜRET.</div>
+        <p class="hero-desc">
+            Adını Bodrum'un binlerce yıllık zanaat mirasından alan atölyemizde; fikirden CAD modellemeye, prototipten son ürün baskısına kadar yüksek hassasiyetli 3D üretim çözümleri sunuyoruz.
+        </p>
+
+        <div class="pillars">
+            <div class="pillar"><span>✏️ TASARIM</span></div>
+            <div class="pillar"><span>🖨️ 3D BASKI</span></div>
+            <div class="pillar"><span>📦 ÖZEL ÜRETİM</span></div>
+        </div>
+
+        <div class="origin-tag">📍 INSPIRED BY ANCIENT CARIA — BUILT IN BODRUM</div>
+
+        <div class="btn-group">
+            <a href="#studyo" class="btn btn-gold">3D Baskı Maliyeti Hesapla</a>
+            <a href="https://instagram.com/karia3dworks" target="_blank" class="btn btn-outline">Instagram @karia3dworks</a>
+        </div>
+    </div>
+
+    <section id="hizmetler">
+        <div class="sec-head">
+            <span class="sec-kicker">Atölye Yetkinlikleri</span>
+            <h2>Tasarım ve Üretim Alanlarımız</h2>
+            <p>Her proje için doğru polimer seçimi, katman optimizasyonu ve milimetrik tolerans.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="card-num">01 / CAD & MODELLEME</span>
+                <h3>Özel Parça Tasarımı</h3>
+                <p>Kırılan yedek parçaların tersine mühendislikle yeniden çizimi veya aklınızdaki ürünün sıfırdan 3D modellenmesi.</p>
+                <div class="tags">
+                    <span class="tag">STEP / STL</span>
+                    <span class="tag">Tersine Mühendislik</span>
+                    <span class="tag">Prototipleme</span>
+                </div>
+            </div>
+            <div class="card">
+                <span class="card-num">02 / KATMANLI ÜRETİM</span>
+                <h3>Yüksek Hassasiyetli 3D Baskı</h3>
+                <p>İç ve dış mekan koşullarına, UV ışınlarına veya yüksek mekanik yüke dayanıklı endüstriyel ve dekoratif baskılar.</p>
+                <div class="tags">
+                    <span class="tag">PLA+ / Mat</span>
+                    <span class="tag">PETG / ASA</span>
+                    <span class="tag">TPU Esnek</span>
+                </div>
+            </div>
+            <div class="card">
+                <span class="card-num">03 / KİŞİYE & MARKAYA ÖZEL</span>
+                <h3>Butik Seri & Kurumsal Üretim</h3>
+                <p>Bodrum ve tüm Türkiye için mekanlara özel dekoratif objeler, logo tasarımları, standlar ve düşük adetli seri üretim.</p>
+                <div class="tags">
+                    <span class="tag">Kurumsal Hediye</span>
+                    <span class="tag">Dekoratif Obje</span>
+                    <span class="tag">Seri Baskı</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="studyo">
+        <div class="sec-head">
+            <span class="sec-kicker">İnteraktif Atölye</span>
+            <h2>3D Model İnceleme & Maliyet Hesaplayıcı</h2>
+            <p>Örnek 3D geometriyi inceleyin ve projenizin tahmini baskı parametrelerini anında hesaplayın.</p>
+        </div>
+
+        <div class="studio-split">
+            <div class="panel">
+                <div>
+                    <h3>İnteraktif 3D Baskı Önizleme</h3>
+                    <p class="panel-sub">Fare veya parmağınızla modeli 360° çevirerek katman ve yüzey geometrisini inceleyin.</p>
+                </div>
+                <div id="canvas-wrap">
+                    <div class="canvas-hint">🖱️ Döndürmek için sürükleyin</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div>
+                    <h3>Anlık Baskı Teklif Hesaplayıcı</h3>
+                    <p class="panel-sub">Parça ağırlığı ve malzeme seçimine göre ortalama atölye maliyetini görün.</p>
+
+                    <div class="form-group">
+                        <label>Malzeme Türü <strong id="mat-label">PLA+ (Standart)</strong></label>
+                        <select id="material" onchange="hesapla()">
+                            <option value="3.5" data-name="PLA+ (Standart)">PLA+ — Görsel & Dekoratif Parçalar</option>
+                            <option value="4.5" data-name="PETG (Dayanıklı)">PETG — Mekanik & Suya Dayanıklı</option>
+                            <option value="5.5" data-name="ASA / ABS (Dış Mekan)">ASA / ABS — Yüksek Isı & UV Dayanımı</option>
+                            <option value="6.0" data-name="TPU (Esnek)">TPU — Esnek & Darbe Emici</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tahmini Parça Ağırlığı <strong id="gram-val">85 gram</strong></label>
+                        <input type="range" id="grams" min="15" max="500" step="5" value="85" oninput="hesapla()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Katman Kalitesi <strong id="layer-val">0.20 mm (Standart)</strong></label>
+                        <select id="layer" onchange="hesapla()">
+                            <option value="1.0" data-name="0.20 mm (Standart)">0.20 mm — Standart Hız & Dayanım</option>
+                            <option value="1.35" data-name="0.12 mm (Yüksek Detay)">0.12 mm — Pürüzsüz Yüzey & İnce Detay</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="estimate-box">
+                        <div>
+                            <div class="est-label">Tahmini Baskı Tutarı</div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);" id="time-est">Süre: ~3.5 Saat</div>
+                        </div>
+                        <div class="est-value" id="price-out">₺350</div>
+                    </div>
+                    <a id="wa-btn" href="https://instagram.com/karia3dworks" target="_blank" class="btn btn-gold" style="display:block; text-align:center; margin-top:14px;">
+                        Bu Parametrelerle Teklif İste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim">
+        <div class="contact-banner">
+            <span class="sec-kicker">Her Şey Bir Fikirle Başlar</span>
+            <h2>Projenizi Birlikte Hayata Geçirelim</h2>
+            <p>Hazır STL/STEP dosyanızı paylaşın veya aklınızdaki fikri anlatın; Bodrum atölyemizden en uygun malzeme ve üretim planıyla dönüş yapalım.</p>
+            <div class="btn-group">
+                <a href="https://instagram.com/karia3dworks" target="_blank" class="btn btn-gold">Instagram'dan Mesaj At (@karia3dworks)</a>
+                <a href="mailto:info@karia3dworks.com" class="btn btn-outline">E-Posta Gönder</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <strong>KARIA 3DWORKS</strong> — Hayal Et. Tasarla. Üret. <br>
+        Inspired by Ancient Caria • Built in Bodrum, Muğla © 2026
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Maliyet Hesaplayıcı
+        function hesapla() {
+            const matSel = document.getElementById('material');
+            const layerSel = document.getElementById('layer');
+            const grams = parseInt(document.getElementById('grams').value);
+            const rate = parseFloat(matSel.value);
+            const mult = parseFloat(layerSel.value);
+
+            document.getElementById('mat-label').innerText = matSel.options[matSel.selectedIndex].dataset.name;
+            document.getElementById('gram-val').innerText = grams + ' gram';
+            document.getElementById('layer-val').innerText = layerSel.options[layerSel.selectedIndex].dataset.name;
+
+            const total = Math.round((50 + grams * rate) * mult);
+            const hours = ((grams / 24) * mult).toFixed(1);
+
+            document.getElementById('price-out').innerText = '₺' + total;
+            document.getElementById('time-est').innerText = 'Tahmini Süre: ~' + hours + ' Saat';
+        }
+        hesapla();
+
+        // İnteraktif 3D Model Sahnesi
+        const wrap = document.getElementById('canvas-wrap');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+        camera.position.z = 4.2;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        wrap.appendChild(renderer.domElement);
+
+        const geo = new THREE.TorusKnotGeometry(1.05, 0.34, 140, 20);
+        const mat = new THREE.MeshStandardMaterial({
+            color: 0xd4a853, metalness: 0.65, roughness: 0.28, wireframe: false
+        });
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0xf0cf85, wireframe: true, transparent: true, opacity: 0.14 });
+
+        const mesh = new THREE.Mesh(geo, mat);
+        const wire = new THREE.Mesh(geo, wireMat);
+        mesh.add(wire);
+        scene.add(mesh);
+
+        const light1 = new THREE.PointLight(0xfff0d4, 1.8, 20);
+        light1.position.set(4, 4, 5);
+        scene.add(light1);
+
+        const light2 = new THREE.PointLight(0xd4a853, 1.2, 20);
+        light2.position.set(-4, -3, 3);
+        scene.add(light2);
+        scene.add(new THREE.AmbientLight(0x404040, 1.5));
+
+        let isDragging = false, prevX = 0, prevY = 0;
+        wrap.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+        window.addEventListener('pointerup', () => isDragging = false);
+        window.addEventListener('pointermove', e => {
+            if (!isDragging) return;
+            mesh.rotation.y += (e.clientX - prevX) * 0.01;
+            mesh.rotation.x += (e.clientY - prevY) * 0.01;
+            prevX = e.clientX; prevY = e.clientY;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (!isDragging) { mesh.rotation.y += 0.006; mesh.rotation.x += 0.002; }
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = wrap.clientWidth / wrap.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        });
+    </script>
+</body>
+</html>
